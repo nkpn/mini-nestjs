@@ -43,6 +43,11 @@ class Container {
     this.registered.set(token, create);
   }
 
+  registerIfAbsent<T>(token: Token<T>, factory?: Factory<T>) {
+    if (this.registered.has(token)) return;
+    this.register(token, factory);
+  }
+
   resolve<T>(token: Token<T>): T {
     if (this.singletons.has(token)) {
       return this.singletons.get(token) as T;

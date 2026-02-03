@@ -1,17 +1,19 @@
-import "reflect-metadata";
-import express from "express";
-import { logMiddleware } from "./middlewares/log-middleware";
-import { HttpHandler } from "./http/http-handler";
-import { container } from "./container/container";
-import { UsersController } from "./controllers/users.controller";
+import { NestFactory } from "./core/nest-factory";
+import { AppModule } from "./app.module";
+import { ToNumberPipe } from "./pipes/to-number.pipe";
+import { TrimPipe } from "./pipes/trim.pipe";
+import { HttpExceptionFilter } from "./http/http-exception-filter";
+import { PassGuard } from "./guards/pass.guard";
+import { WrapInterceptor } from "./interceptors/wrap.interceptor";
 
-const app = express();
-app.use(express.json());
-app.use(logMiddleware)
-
-const controllers: Array<new (...args: any[]) => any> = [UsersController];
-HttpHandler(app, container, controllers);
-
-app.listen(3000, () => {
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.useGlobalPipes(TrimPipe);
+  app.useGlobalGuards(PassGuard);
+  app.useGlobalInterceptors(WrapInterceptor);
+  app.useGlobalFilters(new HttpExceptionFilter());
+  await app.listen(3000);
   console.log("Hello World");
-});
+}
+
+bootstrap();

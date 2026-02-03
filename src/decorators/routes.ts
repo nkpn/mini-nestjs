@@ -1,3 +1,5 @@
+import "reflect-metadata";
+
 type Method = "get" | "post" | "put" | "patch" | "delete";
 
 // create and define prefix + path + methods

@@ -1,7 +1,7 @@
-import { container } from "src/container/container";
+import { container } from "../container/container";
 
 export function Injectable(): ClassDecorator {
   return function (target: any) {
-    container.register(target, target);
+    container.registerIfAbsent(target);
   };
 }
